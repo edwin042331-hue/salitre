@@ -23,7 +23,9 @@ fn vertexMain(@builtin(vertex_index) v: u32) -> Screen {
 
 fn backdrop(uv: vec2f) -> vec3f {
     let glow = exp(-3.2 * distance(uv, vec2f(0.5, 0.18)));
-    return mix(vec3f(0.018, 0.026, 0.042), vec3f(0.043, 0.066, 0.098), glow);
+    // A gradient this dark bands in 8 bits without half a level of noise.
+    let noise = fract(52.9829189 * fract(dot(uv * view.viewport, vec2f(0.06711056, 0.00583715))));
+    return mix(vec3f(0.018, 0.026, 0.042), vec3f(0.043, 0.066, 0.098), glow) + (noise - 0.5) / 255.0;
 }
 
 fn thickness(uv: vec2f) -> f32 {
@@ -38,17 +40,17 @@ fn fragmentMain(in: Screen) -> @location(0) vec4f {
     }
     let texel = textureSampleLevel(field, linear, in.uv, 0.0).rg;
     let d = texel.r;
-    let body = smoothstep(0.55, 0.95, d);
+    let body = smoothstep(0.11, 0.17, d);
     if (body <= 0.0) {
         return vec4f(base, 1.0);
     }
 
-    let px = 2.0 / view.viewport;
+    let px = 3.0 / view.viewport;
     let slope = vec2f(thickness(in.uv + vec2f(px.x, 0.0)) - thickness(in.uv - vec2f(px.x, 0.0)),
                       thickness(in.uv - vec2f(0.0, px.y)) - thickness(in.uv + vec2f(0.0, px.y)));
     // Flat in the interior, steep at the free surface.
-    let edge = 1.0 - smoothstep(0.9, 3.2, d);
-    let normal = normalize(vec3f(-slope * (0.25 + 1.6 * edge), 1.0));
+    let edge = 1.0 - smoothstep(0.35, 0.85, d);
+    let normal = normalize(vec3f(-slope * (0.6 + 5.0 * edge), 1.0));
     let light = normalize(vec3f(-0.35, 0.75, 0.55));
     let diffuse = max(dot(normal, light), 0.0);
     let specular = pow(max(dot(normal, normalize(light + vec3f(0.0, 0.0, 1.0))), 0.0), 60.0);

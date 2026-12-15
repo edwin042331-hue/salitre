@@ -1,10 +1,13 @@
-// Gather velocities, advance positions and run the constitutive models.
+// Gather velocities, advance positions, run the constitutive models and relink the particle to the
+// list of its new cell. That exchange is the only atomic operation in a whole time step.
 
 @group(0) @binding(0) var<uniform> params: Params;
 @group(0) @binding(1) var<storage, read> grid: array<vec4f>;
 @group(0) @binding(2) var<storage, read> tags: array<u32>;
 @group(0) @binding(3) var<storage, read_write> motion: array<Motion>;
 @group(0) @binding(4) var<storage, read_write> strain: array<vec4f>;  // b.xx, b.xy, b.yy, state
+@group(0) @binding(5) var<storage, read_write> heads: array<atomic<u32>>;  // particle + 1, 0 = empty
+@group(0) @binding(6) var<storage, read_write> next: array<u32>;
 
 // Symmetric 2x2 eigenproblem: e1, e2, cos(2 theta), sin(2 theta). No trigonometry, no SVD.
 fn eigen(m: vec3f) -> vec4f {
@@ -131,6 +134,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 
     let speed = length(vel);
     vel *= select(1.0, params.maxSpeed / speed, speed > params.maxSpeed);
-    let next = clamp(pos + params.dt * vel, vec2f(f32(WALL)), vec2f(far));
-    motion[id.x] = Motion(next, vel, grad - 4.0 * params.dt * response.tau.xyyz);
+    let moved = clamp(pos + params.dt * vel, vec2f(f32(WALL)), vec2f(far));
+    motion[id.x] = Motion(moved, vel, grad - 4.0 * params.dt * response.tau.xyyz);
+    next[id.x] = atomicExchange(&heads[stencilCell(moved, params.nx)], id.x + 1u);
 }

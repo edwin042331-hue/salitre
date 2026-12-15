@@ -43,7 +43,7 @@ fn vertexMain(@builtin(vertex_index) v: u32, @builtin(instance_index) n: u32) ->
     let p = motion[n];
     let speed = length(p.vel) * view.speedScale;
 
-    var size = 1.15;
+    var size = 1.7;
     if (view.mode == 1u) {
         out.color = viridis(speed);
     } else if (view.mode == 2u) {
@@ -59,7 +59,7 @@ fn vertexMain(@builtin(vertex_index) v: u32, @builtin(instance_index) n: u32) ->
     } else {
         let packed = clamp((1.0 - strain[n].w) * 5.0, 0.0, 1.0);
         out.color = mix(vec3f(0.90, 0.95, 1.0), vec3f(0.62, 0.77, 0.92), packed) * (0.9 + 0.1 * shade);
-        size = 1.5;
+        size = 1.9;
     }
 
     let corner = vec2f(f32(v & 1u), f32(v >> 1u)) * 2.0 - 1.0;

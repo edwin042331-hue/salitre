@@ -229,10 +229,9 @@ class App {
     void emitBench(SceneId id, const SimParams& p, double msPerStep, Profiler::Nanoseconds ms) {
         emit("bench",
              "{\"scene\":\"%s\",\"particles\":%u,\"nx\":%u,\"ny\":%u,\"dt\":%g,"
-             "\"msPerStep\":%.5f,\"kernels\":{\"clear\":%.5f,\"p2g\":%.5f,\"grid\":%.5f,"
-             "\"g2p\":%.5f}}",
+             "\"msPerStep\":%.5f,\"kernels\":{\"cells\":%.5f,\"nodes\":%.5f,\"g2p\":%.5f}}",
              sceneName(id).data(), p.particleCount, p.nx, p.ny, p.dt, msPerStep, ms[0], ms[1],
-             ms[2], ms[3]);
+             ms[2]);
     }
 
     GpuContext gpu_;

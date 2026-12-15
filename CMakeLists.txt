@@ -19,7 +19,7 @@ if(EMSCRIPTEN)
   include(cmake/EmbedShaders.cmake)
   embed_shaders(salitre_shaders
     OUTPUT ${CMAKE_BINARY_DIR}/generated/shaders.hpp
-    SOURCES shaders/common.wgsl shaders/clear.wgsl shaders/p2g.wgsl shaders/grid.wgsl
+    SOURCES shaders/common.wgsl shaders/link.wgsl shaders/cells.wgsl shaders/nodes.wgsl
             shaders/g2p.wgsl shaders/splat.wgsl shaders/composite.wgsl shaders/grains.wgsl)
 
   add_executable(salitre

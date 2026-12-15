@@ -10,8 +10,9 @@
 
 namespace salitre {
 
-enum class Kernel : std::uint32_t { Clear, ParticlesToGrid, Grid, GridToParticles };
-inline constexpr std::size_t kKernelCount = 4;
+// In the order in which a time step runs them.
+enum class Kernel : std::uint32_t { Cells, Nodes, GridToParticles };
+inline constexpr std::size_t kKernelCount = 3;
 
 class Profiler {
   public:

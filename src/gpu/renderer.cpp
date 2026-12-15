@@ -91,7 +91,8 @@ void Renderer::resize(std::uint32_t width, std::uint32_t height) {
 
     wgpu::TextureDescriptor descriptor{};
     descriptor.label = "water field";
-    descriptor.size = {width, height, 1};
+    // Half resolution: the field is smooth and splat overdraw is what costs.
+    descriptor.size = {(width + 1) / 2, (height + 1) / 2, 1};
     descriptor.format = kFieldFormat;
     descriptor.usage = wgpu::TextureUsage::RenderAttachment | wgpu::TextureUsage::TextureBinding;
     field_ = gpu_.device.CreateTexture(&descriptor).CreateView();

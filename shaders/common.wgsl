@@ -22,14 +22,15 @@ const WATER = 0u;
 const SAND = 1u;
 const SNOW = 2u;
 
-// WGSL has no float atomics, so P2G accumulates in fixed point. Momentum is stored as mass times
-// displacement per step, which the CFL condition keeps below one; 22 fractional bits then leave
-// room for about 500 units of mass in one node, two orders of magnitude above a packed cell.
-const FIXED = 4194304.0;
-
 fn splineWeights(fx: vec2f) -> array<vec2f, 3> {
     let a = 1.5 - fx;
     let b = fx - 1.0;
     let c = fx - 0.5;
     return array<vec2f, 3>(0.5 * a * a, 0.75 - b * b, 0.5 * c * c);
+}
+
+// Index of the cell that owns the 3x3 stencil of a particle: its lower left node.
+fn stencilCell(pos: vec2f, nx: u32) -> u32 {
+    let base = vec2u(pos - 0.5);
+    return base.y * nx + base.x;
 }

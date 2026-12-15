@@ -12,8 +12,8 @@ const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 
 const demo = await open();
 console.log(`adapter: ${demo.info.adapter}. Median of ${REPEATS} runs, kernel times in ms.\n`);
-console.log('| scene | particles | grid | ms/step | M particles/s | clear | P2G | grid | G2P |');
-console.log('|---|--:|--:|--:|--:|--:|--:|--:|--:|');
+console.log('| scene | particles | grid | ms/step | M particles/s | cells | nodes | G2P |');
+console.log('|---|--:|--:|--:|--:|--:|--:|--:|');
 const rows = [];
 for (const [scene, ny] of CASES) {
   const runs = [];

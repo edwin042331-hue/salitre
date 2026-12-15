@@ -11,6 +11,11 @@ struct Motion { pos: vec2f, vel: vec2f, affine: vec4f }
 @group(0) @binding(1) var<storage, read> motion: array<Motion>;
 @group(0) @binding(2) var<storage, read> tags: array<u32>;
 
+// Splat radius in units of view.radius. Wide enough to close the gaps between particles; the field is
+// then divided by its mean inside a full tank, so 1 means deep water and 0.5 a flat free surface.
+const SPREAD = 4.6;
+const NORMALISE = 12.0 / (3.14159265 * SPREAD * SPREAD);
+
 struct Splat {
     @builtin(position) clip: vec4f,
     @location(0) corner: vec2f,
@@ -26,7 +31,7 @@ fn vertexMain(@builtin(vertex_index) v: u32, @builtin(instance_index) n: u32) ->
     }
     let corner = vec2f(f32(v & 1u), f32(v >> 1u)) * 2.0 - 1.0;
     let p = motion[n];
-    let uv = (p.pos + corner * view.radius * 2.4 - view.origin) / view.extent;
+    let uv = (p.pos + corner * view.radius * SPREAD - view.origin) / view.extent;
     out.clip = vec4f(uv * 2.0 - 1.0, 0.0, 1.0);
     out.corner = corner;
     // Spray: fast particles whose neighbourhood is being stretched or sheared.
@@ -42,6 +47,6 @@ fn fragmentMain(in: Splat) -> @location(0) vec4f {
     if (r2 > 1.0) {
         discard;
     }
-    let k = (1.0 - r2) * (1.0 - r2);
+    let k = NORMALISE * (1.0 - r2) * (1.0 - r2);
     return vec4f(k, k * in.foam, 0.0, k);
 }
