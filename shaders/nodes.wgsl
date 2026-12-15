@@ -1,7 +1,6 @@
 // P2G, second half, fused with the grid update. A node collects its share from the nine cells whose
 // stencils contain it, turns momentum into velocity and applies forces and walls.
 
-@group(0) @binding(0) var<uniform> params: Params;
 @group(0) @binding(1) var<storage, read> cells: array<vec4f>;
 @group(0) @binding(2) var<storage, read_write> grid: array<vec4f>;  // velocity, count, unused
 
@@ -25,7 +24,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
     for (var k = 0; k < 9; k++) {
         let cell = node - vec2i(k % 3, k / 3);
         if (cell.x >= 0 && cell.y >= 0) {
-            sum += cells[(cell.y * i32(params.nx) + cell.x) * 9 + k];
+            sum += cells[cellSlot(u32(cell.y) * params.nx + u32(cell.x), u32(k))];
         }
     }
     if (sum.z <= 0.0) {

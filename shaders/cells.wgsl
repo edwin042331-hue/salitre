@@ -2,7 +2,6 @@
 // nine nodes of the stencil they all share. Nobody else writes to this cell's slots, so there are no
 // atomics, no fixed point, and nine writes per cell instead of thirty-six atomics per particle.
 
-@group(0) @binding(0) var<uniform> params: Params;
 @group(0) @binding(1) var<storage, read> motion: array<Motion>;
 @group(0) @binding(2) var<storage, read> tags: array<u32>;
 @group(0) @binding(3) var<storage, read> next: array<u32>;
@@ -16,12 +15,11 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
     if (id.x >= params.nx * params.ny) {
         return;
     }
-    let slot = id.x * 9u;
     var link = heads[id.x];
     if (link == 0u) {
-        if (cells[slot + CENTRE].w != 0.0) {
+        if (cells[cellSlot(id.x, CENTRE)].w != 0.0) {
             for (var k = 0u; k < 9u; k++) {
-                cells[slot + k] = vec4f(0.0);
+                cells[cellSlot(id.x, k)] = vec4f(0.0);
             }
         }
         return;
@@ -47,6 +45,6 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
         link = next[n];
     }
     for (var k = 0u; k < 9u; k++) {
-        cells[slot + k] = sum[k];
+        cells[cellSlot(id.x, k)] = sum[k];
     }
 }

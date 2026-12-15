@@ -1,7 +1,6 @@
 // Gather velocities, advance positions, run the constitutive models and relink the particle to the
 // list of its new cell. That exchange is the only atomic operation in a whole time step.
 
-@group(0) @binding(0) var<uniform> params: Params;
 @group(0) @binding(1) var<storage, read> grid: array<vec4f>;
 @group(0) @binding(2) var<storage, read> tags: array<u32>;
 @group(0) @binding(3) var<storage, read_write> motion: array<Motion>;
@@ -136,5 +135,5 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
     vel *= select(1.0, params.maxSpeed / speed, speed > params.maxSpeed);
     let moved = clamp(pos + params.dt * vel, vec2f(f32(WALL)), vec2f(far));
     motion[id.x] = Motion(moved, vel, grad - 4.0 * params.dt * response.tau.xyyz);
-    next[id.x] = atomicExchange(&heads[stencilCell(moved, params.nx)], id.x + 1u);
+    next[id.x] = atomicExchange(&heads[stencilCell(moved)], id.x + 1u);
 }

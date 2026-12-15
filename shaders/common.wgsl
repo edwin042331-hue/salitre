@@ -11,6 +11,8 @@ struct Params {
     pointerVelocity: vec2f, pointerPad: vec2f,
 }
 
+@group(0) @binding(0) var<uniform> params: Params;
+
 struct Motion {
     pos: vec2f,
     vel: vec2f,
@@ -29,8 +31,14 @@ fn splineWeights(fx: vec2f) -> array<vec2f, 3> {
     return array<vec2f, 3>(0.5 * a * a, 0.75 - b * b, 0.5 * c * c);
 }
 
+// Cell contributions are stored by stencil entry, not by cell: neighbouring invocations then touch
+// consecutive addresses, and the hardware can merge their accesses.
+fn cellSlot(cell: u32, entry: u32) -> u32 {
+    return entry * params.nx * params.ny + cell;
+}
+
 // Index of the cell that owns the 3x3 stencil of a particle: its lower left node.
-fn stencilCell(pos: vec2f, nx: u32) -> u32 {
+fn stencilCell(pos: vec2f) -> u32 {
     let base = vec2u(pos - 0.5);
-    return base.y * nx + base.x;
+    return base.y * params.nx + base.x;
 }

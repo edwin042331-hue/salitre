@@ -50,7 +50,7 @@ fn fragmentMain(in: Screen) -> @location(0) vec4f {
                       thickness(in.uv - vec2f(0.0, px.y)) - thickness(in.uv + vec2f(0.0, px.y)));
     // Flat in the interior, steep at the free surface.
     let edge = 1.0 - smoothstep(0.35, 0.85, d);
-    let normal = normalize(vec3f(-slope * (0.6 + 5.0 * edge), 1.0));
+    let normal = normalize(vec3f(-slope * (0.15 + 5.5 * edge), 1.0));
     let light = normalize(vec3f(-0.35, 0.75, 0.55));
     let diffuse = max(dot(normal, light), 0.0);
     let specular = pow(max(dot(normal, normalize(light + vec3f(0.0, 0.0, 1.0))), 0.0), 60.0);
@@ -60,7 +60,7 @@ fn fragmentMain(in: Screen) -> @location(0) vec4f {
     let deep = vec3f(0.015, 0.13, 0.27);
     var color = mix(shallow, deep, smoothstep(0.15, 1.0, depth)) * (0.55 + 0.6 * diffuse);
     color += vec3f(0.35, 0.75, 0.8) * edge * 0.35;
-    color += vec3f(0.9, 0.97, 1.0) * specular * 0.55;
+    color += vec3f(0.9, 0.97, 1.0) * specular * edge * 0.8;
 
     let foam = clamp(texel.g / max(d, 1.0e-3), 0.0, 1.0);
     color = mix(color, vec3f(0.86, 0.94, 0.96), foam * (0.35 + 0.5 * edge));

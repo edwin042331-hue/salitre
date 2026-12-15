@@ -1,11 +1,11 @@
-// Usage: node bench/run.mjs [label]
+// Usage: node bench/run.mjs [label] [warm-up steps]
 // Prints a table and writes build/bench-<label>.json. Needs dist/ and a real GPU.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { open } from '../tools/browser.mjs';
 
 const label = process.argv[2] ?? 'local';
 const REPEATS = 5;
-const WARMUP = 1500; // steps before the clock starts, so the material is already moving
+const WARMUP = Number(process.argv[3] ?? 1500); // steps before the clock starts, so the material is already moving
 const STEPS = 640;
 const CASES = [[0, 144], [0, 216], [0, 324], [1, 216], [2, 216], [3, 216]];
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
