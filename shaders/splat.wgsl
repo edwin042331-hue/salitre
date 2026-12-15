@@ -34,10 +34,7 @@ fn vertexMain(@builtin(vertex_index) v: u32, @builtin(instance_index) n: u32) ->
     let uv = (p.pos + corner * view.radius * SPREAD - view.origin) / view.extent;
     out.clip = vec4f(uv * 2.0 - 1.0, 0.0, 1.0);
     out.corner = corner;
-    // Spray: fast particles whose neighbourhood is being stretched or sheared.
-    let stir = length(p.affine) * 0.012;
-    let fast = length(p.vel) * view.speedScale;
-    out.foam = smoothstep(0.25, 1.1, fast) * 0.6 + smoothstep(0.6, 2.4, stir) * 0.7;
+    out.foam = smoothstep(0.3, 1.2, length(p.vel) * view.speedScale);
     return out;
 }
 

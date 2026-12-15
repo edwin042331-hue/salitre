@@ -63,6 +63,6 @@ fn fragmentMain(in: Screen) -> @location(0) vec4f {
     color += vec3f(0.9, 0.97, 1.0) * specular * edge * 0.8;
 
     let foam = clamp(texel.g / max(d, 1.0e-3), 0.0, 1.0);
-    color = mix(color, vec3f(0.86, 0.94, 0.96), foam * (0.35 + 0.5 * edge));
+    color = mix(color, vec3f(0.86, 0.94, 0.96), foam * (0.2 + 0.6 * edge));
     return vec4f(mix(base, color, body), 1.0);
 }

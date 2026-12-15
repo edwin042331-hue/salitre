@@ -6,7 +6,7 @@
 import { open } from '../../tools/browser.mjs';
 
 const STEPS = 300;
-const RMS_LIMIT = 0.01; // cells
+const RMS_LIMIT = 0.001; // cells, fifty times the error of a correct build
 
 const demo = await open();
 console.log(`adapter: ${demo.info.adapter}`);
