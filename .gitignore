@@ -1,0 +1,6 @@
+build*/
+node_modules/
+dist/
+.cache/
+compile_commands.json
+*.log
