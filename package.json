@@ -1,0 +1,16 @@
+{
+  "name": "salitre",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test:physics": "node tools/physics-wasi.mjs",
+    "test:gpu": "node tests/gpu/run.mjs",
+    "bench": "node bench/run.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "@yowasp/clang": "22.0.0-git20695-13",
+    "puppeteer-core": "^26.2.0"
+  }
+}
