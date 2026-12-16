@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Water, sand and snow simulated on the GPU with WebGPU compute shaders and a C++ host.">
+<title>Salitre: water, sand and snow on the GPU</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="tank">
+    <canvas id="stage" aria-label="Simulation. Press and drag to push the material."></canvas>
+    <p id="notice" role="status">Starting WebGPU…</p>
+  </div>
+  <section class="panel" aria-label="Controls">
+    <h1>Salitre</h1>
+    <div class="group" role="radiogroup" aria-label="Scene" id="scene">
+      <button data-value="0">Dam break</button>
+      <button data-value="1">Sand column</button>
+      <button data-value="2">Snow impact</button>
+      <button data-value="3">All three</button>
+    </div>
+    <div class="group" role="radiogroup" aria-label="View" id="view">
+      <button data-value="0">Rendered</button>
+      <button data-value="1">Speed</button>
+      <button data-value="2">Compression</button>
+    </div>
+    <label>Resolution
+      <select id="quality">
+        <option value="96">Low</option>
+        <option value="144" selected>Medium</option>
+        <option value="216">High</option>
+        <option value="324">Very high</option>
+      </select>
+    </label>
+    <div class="group">
+      <button id="pause" aria-pressed="false">Pause</button>
+      <button id="restart">Restart</button>
+    </div>
+    <dl id="stats">
+      <div><dt>Particles</dt><dd id="particles">–</dd></div>
+      <div><dt>Frames per second</dt><dd id="fps">–</dd></div>
+      <div><dt>Simulation speed</dt><dd id="realtime">–</dd></div>
+    </dl>
+    <p class="hint">Drag on the tank to push the material. <a href="https://github.com/edwin042331-hue/salitre">Source and measurements</a></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
