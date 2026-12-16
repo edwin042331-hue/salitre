@@ -73,7 +73,7 @@ particle, to memory nobody else touches. Fixed point disappears, and with it mos
 against the reference. The kernel that cleared the grid disappears too.
 
 **Layout.** Storing the nine contributions of a cell together is the natural choice and the slow one:
-each node reads nine addresses at least 144 bytes apart. Stored by stencil entry instead, neighbouring
+each node reads nine addresses more than a hundred bytes apart. Stored by stencil entry instead, neighbouring
 invocations read neighbouring addresses. This change is one line of index arithmetic.
 
 | Dam break, 100 365 particles | ms/step | M particles/s |
@@ -102,8 +102,9 @@ for the kernels. It is tested against things that have an answer:
   does not.
 
 `tests/gpu` then runs the four scenes on both solvers for 300 steps and compares positions. They
-differ by about 10⁻⁵ cells after the particles have moved between 2 and 10. The limit is 10⁻³; changes as small as 5 % in
-the friction of the sand or in the wall correction exceed it.
+differ by about 10⁻⁵ cells after the particles have moved between 2 and 10. The limit is 10⁻³. To check
+that the test can fail, I broke the kernels on purpose: a 5 % error in the friction of the sand or 10 % in
+the wall correction exceeds the limit by a factor of 40 or more.
 
 The comparison is short because the flow is chaotic. Past some horizon two correct solvers disagree,
 and a longer test would measure rounding.
@@ -111,8 +112,8 @@ and a longer test would measure rounding.
 ## Known limits
 
 - Two dimensions.
-- Sound is slowed to 30 m/s, the usual trade for explicit integration. Water compresses by a few
-  percent on impact, and its pressure field carries visible acoustic noise.
+- Sound is slowed to 30 m/s, the usual trade for explicit integration. Water can compress by
+  several percent on impact, and its pressure field carries visible acoustic noise.
 - The sand pile settles at about 18°, below the 34° of its friction angle. The test only asks
   for a range.
 - Wall friction belongs to the scene, not to the material: in the mixed scene water feels it too.
